@@ -1,0 +1,19 @@
+class Solution {
+    public int integerReplacement(int n) {
+        int ans = 0;
+        long num = n; // Use long to prevent integer overflow for Integer.MAX_VALUE
+        
+        while (num != 1) {
+            if ((num & 1) == 0) {
+                num >>= 1; // Even number: divide by 2
+            } else if (num == 3 || (num & 3) == 1) {
+                num -= 1; // If n = 3 or ends in 01 in binary, subtract 1
+            } else {
+                num += 1; // If ends in 11, add 1 to maximize trailing zeros
+            }
+            ans++;
+        }
+        
+        return ans;
+    }
+}
